@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Complete guide to building AI voice agents and automations with n8n for small business owners in 2026">
+    <title>n8n AI Voice Agents Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+            padding: 1%;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #ffffff;
+            padding: 2% 1%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5%;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .content {
+            padding: 1%;
+        }
+
+        .section {
+            margin-bottom: 1.5%;
+            padding: 1.5%;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: #1e3c72;
+            margin-bottom: 1%;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 0.95rem;
+            color: #2a5298;
+            margin: 1% 0 0.5% 0;
+            font-weight: 600;
+        }
+
+        h4 {
+            font-size: 0.85rem;
+            color: #495057;
+            margin: 0.8% 0 0.4% 0;
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: 0.85rem;
+            color: #2c3e50;
+            margin-bottom: 0.8%;
+        }
+
+        ul, ol {
+            margin-left: 3%;
+            margin-bottom: 1%;
+        }
+
+        li {
+            margin-bottom: 0.5%;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            margin-right: 8px;
+            font-size: 0.75rem;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5%;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            margin: 1% 0;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 1%;
+            border-radius: 6px;
+            border-left: 3px solid #ffc107;
+            margin: 1% 0;
+        }
+
+        .pro-tip {
+            background: #d1ecf1;
+            padding: 1%;
+            border-radius: 6px;
+            border-left: 3px solid #17a2b8;
+            margin: 1% 0;
+        }
+
+        .warning {
+            background: #f8d7da;
+            padding: 1%;
+            border-radius: 6px;
+            border-left: 3px solid #dc3545;
+            margin: 1% 0;
+        }
+
+        .tool-card {
+            background: white;
+            padding: 1.5%;
+            border-radius: 8px;
+            margin: 1% 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 1.5% 3%;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin: 1% 1% 1% 0;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .icon {
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2% 1%;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.2rem; }
+            h2 { font-size: 1rem; }
+            h3 { font-size: 0.9rem; }
+            h4 { font-size: 0.8rem; }
+            p, li { font-size: 0.8rem; }
+            .code-block { font-size: 0.7rem; }
+        }
+
+        .workflow-visual {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            padding: 2%;
+            border-radius: 12px;
+            margin: 1.5% 0;
+            text-align: center;
+            font-size: 0.8rem;
+            line-height: 2;
+        }
+
+        .arrow {
+            font-size: 1.2rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Voice Agents with n8n</h1>
+            <p class="subtitle">Complete 2026 Guide for Small Business Owners</p>
+        </header>
+
+        <div class="content">
+            <!-- Introduction -->
+            <div class="section">
+                <h2><span class="icon">📖</span>What You'll Learn</h2>
+                <p>Build intelligent AI voice agents that can handle customer calls, schedule appointments, answer questions, and automate your business communications—all without coding experience.</p>
+                <div class="highlight">
+                    <strong>Perfect for:</strong> Small business owners, entrepreneurs, service providers, e-commerce stores, healthcare practices, real estate agents, and consultants.
+                </div>
+            </div>
+
+            <!-- What is n8n -->
+            <div class="section">
+                <h2><span class="icon">🔧</span>What is n8n?</h2>
+                <p>n8n is a powerful workflow automation tool that connects different services together. Think of it as a visual programming platform where you drag and drop nodes to create automations.</p>
+                <div class="tool-card">
+                    <h3>Why n8n for Voice AI?</h3>
+                    <ul>
+                        <li>✅ Free and open-source</li>
+                        <li>✅ Visual workflow builder (no coding needed)</li>
+                        <li>✅ 400+ integrations available</li>
+                        <li>✅ Self-hosted or cloud options</li>
+                        <li>✅ Active community support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Prerequisites -->
+            <div class="section">
+                <h2><span class="icon">📋</span>What You Need</h2>
+                <h3>Required Services (Free tiers available):</h3>
+                <ol>
+                    <li><strong>n8n Account</strong> - Get started at n8n.io</li>
+                    <li><strong>OpenAI API Key</strong> - For AI processing (GPT-4)</li>
+                    <li><strong>Voice Provider</strong> - Options below:
+                        <ul>
+                            <li>Twilio (most popular)</li>
+                            <li>Vonage (formerly Nexmo)</li>
+                            <li>Plivo</li>
+                            <li>Telnyx</li>
+                        </ul>
+                    </li>
+                    <li><strong>Speech-to-Text Service</strong> - Deepgram or AssemblyAI</li>
+                    <li><strong>Text-to-Speech Service</strong> - ElevenLabs or Google Cloud TTS</li>
+                </ol>
+                <div class="pro-tip">
+                    <strong>💡 Pro Tip:</strong> Start with Twilio for voice calls, Deepgram for transcription, and ElevenLabs for natural-sounding voice responses. This combination offers the best quality-to-cost ratio in 2026.
+                </div>
+            </div>
+
+            <!-- Step by Step Setup -->
+            <div class="section">
+                <h2><span class="icon">🚀</span>Step-by-Step Setup</h2>
+                
+                <h3><span class="step-number">1</span>Install n8n</h3>
+                <p>Choose your installation method:</p>
+                
+                <h4>Option A: n8n Cloud (Easiest)</h4>
+                <ul>
+                    <li>Go to n8n.io and sign up</li>
+                    <li>Start with free plan (5 workflows included)</li>
+                    <li>No installation needed</li>
+                </ul>
+
+                <h4>Option B: Self-Hosted (More control)</h4>
+                <div class="code-block">
+# Install via npm (requires Node.js)
+npm install n8n -g
+
+# Run n8n
+n8n start
+
+# Access at: http://localhost:5678
+                </div>
+
+                <h4>Option C: Docker (Recommended for production)</h4>
+                <div class="code-block">
+# Pull and run n8n container
+docker run -it --rm \
+  --name n8n \
+  -p 5678:5678 \
+  -v ~/.n8n:/home/node/.n8n \
+  n8nio/n8n
+                </div>
+
+                <h3><span class="step-number">2</span>Get Your API Keys</h3>
+                
+                <h4>OpenAI API Key:</h4>
+                <ol>
+                    <li>Visit platform.openai.com</li>
+                    <li>Create account or sign in</li>
+                    <li>Navigate to API Keys section</li>
+                    <li>Click "Create new secret key"</li>
+                    <li>Copy and save securely</li>
+                </ol>
+
+                <h4>Twilio Setup:</h4>
+                <ol>
+                    <li>Sign up at twilio.com</li>
+                    <li>Verify your phone number</li>
+                    <li>Get your Account SID and Auth Token</li>
+                    <li>Purchase a phone number ($1-2/month)</li>
+                    <li>Copy your credentials</li>
+                </ol>
+
+                <h4>Deepgram API:</h4>
+                <ol>
+                    <li>Create account at deepgram.com</li>
+                    <li>Get $200 free credits</li>
+                    <li>Generate API key in console</li>
+                </ol>
+
+                <h4>ElevenLabs Setup:</h4>
+                <ol>
+                    <li>Sign up at elevenlabs.io</li>
+                    <li>Get 10,000 free characters monthly</li>
+                    <li>Access API key in profile settings</li>
+                </ol>
+            </div>
+
+            <!-- Building Your First Voice Agent -->
+            <div class="section">
+                <h2><span class="icon">🎯</span>Building Your First Voice Agent</h2>
+                
+                <div class="workflow-visual">
+                    <strong>Basic Voice Agent Flow:</strong><br>
+                    📞 Incoming Call <span class="arrow">→</span> 
+                    🎤 Speech-to-Text <span class="arrow">→</span> 
+                    🤖 AI Processing <span class="arrow">→</span> 
+                    🔊 Text-to-Speech <span class="arrow">→</span> 
+                    📞 Voice Response
+                </div>
+
+                <h3><span class="step-number">3</span>Create Your Workflow in n8n</h3>
+                
+                <h4>Node 1: Webhook Trigger</h4>
+                <p>This receives incoming calls from Twilio</p>
+                <ul>
+                    <li>Add "Webhook" node</li>
+                    <li>Set method to "POST"</li>
+                    <li>Copy the webhook URL</li>
+                    <li>Authentication: None (Twilio verifies)</li>
+                </ul>
+
+                <h4>Node 2: Twilio Voice Response</h4>
+                <p>Initial greeting and call handling</p>
+                <div class="code-block">
+// In Twilio node, set:
+TwiML Response:
+&lt;Response&gt;
+  &lt;Gather input="speech" 
+          action="YOUR_N8N_WEBHOOK_URL"
+          speechTimeout="3"
+          language="en-US"&gt;
+    &lt;Say&gt;Hello! I'm your AI assistant. How can I help you today?&lt;/Say&gt;
+  &lt;/Gather&gt;
+&lt;/Response&gt;
+                </div>
+
+                <h4>Node 3: Speech-to-Text (Deepgram)</h4>
+                <ul>
+                    <li>Add "HTTP Request" node</li>
+                    <li>URL: https://api.deepgram.com/v1/listen</li>
+                    <li>Method: POST</li>
+                    <li>Headers: Authorization: Token YOUR_DEEPGRAM_KEY</li>
+                    <li>Body: Audio data from Twilio</li>
+                </ul>
+
+                <h4>Node 4: AI Processing (OpenAI)</h4>
+                <p>Process the transcribed text with GPT-4</p>
+                <div class="code-block">
+// OpenAI Node Configuration:
+Model: gpt-4-turbo
+Temperature: 0.7
+Max Tokens: 150
+
+System Prompt:
+"You are a helpful AI assistant for [Your Business]. 
+Be concise, friendly, and professional. 
+Your responses will be read aloud to customers."
+
+User Input: {{ $json["transcript"] }}
+                </div>
+
+                <h4>Node 5: Text-to-Speech (ElevenLabs)</h4>
+                <ul>
+                    <li>Add "HTTP Request" node</li>
+                    <li>URL: https://api.elevenlabs.io/v1/text-to-speech/VOICE_ID</li>
+                    <li>Method: POST</li>
+                    <li>Headers: xi-api-key: YOUR_ELEVENLABS_KEY</li>
+                    <li>Body: AI response text</li>
+                    <li>Response format: Audio/mpeg</li>
+                </ul>
+
+                <h4>Node 6: Return to Twilio</h4>
+                <p>Send the audio response back to the caller</p>
+                <div class="code-block">
+// Respond with TwiML:
+&lt;Response&gt;
+  &lt;Play&gt;{{ $json["audio_url"] }}&lt;/Play&gt;
+  &lt;Gather input="speech" action="YOUR_WEBHOOK_URL"&gt;
+    &lt;Say&gt;Is there anything else I can help with?&lt;/Say&gt;
+  &lt;/Gather&gt;
+&lt;/Response&gt;
+                </div>
+            </div>
+
+            <!-- Advanced Features -->
+            <div class="section">
+                <h2><span class="icon">⚡</span>Advanced Features</h2>
+
+                <h3>1. Appointment Scheduling</h3>
+                <p>Connect to Google Calendar or your booking system:</p>
+                <ul>
+                    <li>Add "Google Calendar" node</li>
+                    <li>Parse date/time from AI response</li>
+                    <li>Create calendar event automatically</li>
+                    <li>Send confirmation SMS via Twilio</li>
+                </ul>
+
+                <h3>2. Customer Database Integration</h3>
+                <p>Recognize returning customers:</p>
+                <ul>
+                    <li>Add "If" node to check caller ID</li>
+                    <li>Query Airtable/Google Sheets for customer data</li>
+                    <li>Personalize greeting: "Welcome back, John!"</li>
+                    <li>Access previous conversation history</li>
+                </ul>
+
+                <h3>3. Multi-Language Support</h3>
+                <div class="code-block">
+// Detect language in OpenAI prompt:
+"Detect the language and respond in the same language.
+Supported: English, Spanish, French, German, Italian"
+
+// Configure Deepgram for multi-language:
+language: "multi" // Auto-detect
+                </div>
+
+                <h3>4. Call Recording & Transcription</h3>
+                <ul>
+                    <li>Enable recording in Twilio settings</li>
+                    <li>Store recordings in AWS S3 or Google Drive</li>
+                    <li>Create full transcripts automatically</li>
+                    <li>Use for training and quality assurance</li>
+                </ul>
+
+                <h3>5. Sentiment Analysis</h3>
+                <p>Detect customer emotions and escalate when needed:</p>
+                <div class="code-block">
+// Add to OpenAI system prompt:
+"Analyze the sentiment of the customer's message.
+If frustrated or angry, respond with:
+'I understand this is important. Let me connect 
+you with a team member who can help immediately.'"
+                </div>
+            </div>
+
+            <!-- Use Cases -->
+            <div class="section">
+                <h2><span class="icon">💼</span>Real Business Use Cases</h2>
+
+                <div class="tool-card">
+                    <h3>🏥 Medical Practice</h3>
+                    <ul>
+                        <li>Appointment scheduling and reminders</li>
+                        <li>Prescription refill requests</li>
+                        <li>Basic symptom triage</li>
+                        <li>Insurance verification</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🏠 Real Estate</h3>
+                    <ul>
+                        <li>Property inquiry responses</li>
+                        <li>Showing scheduling</li>
+                        <li>Lead qualification</li>
+                        <li>Market updates delivery</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🍕 Restaurant</h3>
+                    <ul>
+                        <li>Reservation management</li>
+                        <li>Menu information</li>
+                        <li>Delivery status updates</li>
+                        <li>Special event bookings</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🛒 E-commerce</h3>
+                    <ul>
+                        <li>Order status inquiries</li>
+                        <li>Product recommendations</li>
+                        <li>Return processing</li>
+                        <li>Customer support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Industry-Specific Implementation Guides -->
+            <div class="section">
+                <h2><span class="icon">🎯</span>Industry-Specific Implementation Guides</h2>
+                <p>Detailed workflows and best practices for different business types. Click each to expand:</p>
+                
+                <div class="highlight">
+                    <strong>Implementation Priority Order:</strong> Start with the industry that best matches your business for fastest ROI.
+                </div>
+            </div>
+
+            <!-- 1. HOME SERVICES -->
+            <div class="section" style="border-left: 4px solid #ff6b6b;">
+                <h2><span class="icon">🔧</span>1. HOME SERVICES (HVAC, Plumbing, Roofing, Electricians)</h2>
+                
+                <div class="workflow-visual">
+                    <strong>Emergency Service Flow:</strong><br>
+                    📞 Call → 🚨 Urgent/Non-Urgent Triage → 📍 Service Area Check → 👷 Tech Dispatch → 📅 Time Window Booking
+                </div>
+
+                <h3>Key Features for Home Services:</h3>
+
+                <div class="tool-card">
+                    <h4>1. Emergency Call Handling (24/7)</h4>
+                    <div class="code-block">
+// AI System Prompt for HVAC/Plumbing Emergency:
+"You are an emergency dispatch assistant for [Company Name].
+First, determine if this is an EMERGENCY requiring immediate service:
+- No heat in winter (below 50°F outside)
+- No AC in summer (above 85°F outside)  
+- Water leak/flooding
+- Gas leak smell
+- No electricity/power outage
+- Sewage backup
+
+If EMERGENCY: 'I understand this is urgent. I'm dispatching 
+a technician immediately. Expected arrival: 45-90 minutes.'
+
+If NON-URGENT: Schedule next available appointment.
+Ask: Address, brief description, callback number."
+                    </div>
+                    <ul>
+                        <li>After-hours surcharge notification ($150-300 typical)</li>
+                        <li>SMS confirmation with tech photo/name/ETA</li>
+                        <li>GPS tracking link for tech arrival</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Service Type Identification</h4>
+                    <div class="code-block">
+// Parse customer issue and categorize:
+Service Types:
+- Emergency Repair (same day)
+- Standard Repair (1-3 days)
+- Maintenance/Tune-up (flexible)
+- Installation/Replacement (quote required)
+- Inspection (seasonal)
+
+// n8n Switch Node - Route by service type:
+if (urgency === "emergency") {
+  → Dispatch available tech
+} else if (type === "installation") {
+  → Schedule estimate appointment
+} else {
+  → Next available standard appointment
+}
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. ZIP Code Service Area Verification</h4>
+                    <div class="code-block">
+// HTTP Request to validate service area:
+const serviceZips = [
+  "90001", "90002", "90003", // Add all your zips
+];
+
+// In AI prompt:
+"After getting the address, verify we service that area.
+If outside our service zone, say:
+'I apologize, we don't currently service that area. 
+I can recommend [Partner Company] at [phone number].'"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. Photo/Video Request for Diagnostics</h4>
+                    <p>Send SMS with upload link for customers to share:</p>
+                    <ul>
+                        <li>Equipment model numbers</li>
+                        <li>Error codes on display</li>
+                        <li>Visible damage/leaks</li>
+                        <li>Access panels for size estimation</li>
+                    </ul>
+                    <div class="pro-tip">
+                        <strong>💡 Pro Tip:</strong> Photos reduce unnecessary truck rolls by 30-40% and help techs bring correct parts on first visit.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. Pricing & Quote Handling</h4>
+                    <div class="code-block">
+// Sample pricing communication:
+"Our diagnostic fee is $89, waived if you proceed with repair.
+Common repairs for this issue typically range $200-$600.
+The technician will provide an exact quote on-site before 
+starting any work. Does that work for you?"
+
+// For installations:
+"Installation quotes require an in-home assessment.
+I can schedule our estimator for [available times].
+The estimate is free with no obligation."
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>Scheduling:</strong> ServiceTitan, Housecall Pro, Jobber, FieldEdge</li>
+                    <li><strong>Dispatch:</strong> Direct API or webhook to dispatch board</li>
+                    <li><strong>Payment:</strong> Square, Stripe for deposits</li>
+                    <li><strong>CRM:</strong> Customer history for repeat clients</li>
+                </ul>
+
+                <h3>Sample Complete Workflow:</h3>
+                <div class="code-block">
+1. Call received → Greeting + Emergency assessment
+2. If emergency → Check tech availability in area
+3. Collect: Address, issue description, callback number
+4. Verify service area via ZIP lookup
+5. Check calendar for available tech/time slot
+6. Create job in ServiceTitan/Jobber
+7. Send confirmation SMS with:
+   - Tech name & photo
+   - Arrival window
+   - Pricing expectations
+   - Tracking link
+8. Send tech mobile notification
+9. Follow-up SMS 30 min before arrival
+10. Post-service review request (24hr delay)
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ Compliance:</strong> Always disclose after-hours fees, mention licensing ("Licensed, bonded, insured"), and provide callback number for questions.
+                </div>
+            </div>
+
+            <!-- 2. DENTAL/MEDICAL CLINICS -->
+            <div class="section" style="border-left: 4px solid #4ecdc4;">
+                <h2><span class="icon">🦷</span>2. DENTAL/MEDICAL CLINICS (Dentists, Chiropractors, Therapists)</h2>
+                
+                <div class="workflow-visual">
+                    <strong>Patient Appointment Flow:</strong><br>
+                    📞 Call → 🆕 New/Existing Patient → 🏥 Appointment Type → 📋 Insurance Check → 📅 Schedule → 📄 Forms Sent
+                </div>
+
+                <h3>HIPAA-Compliant Voice Agent Setup:</h3>
+
+                <div class="warning">
+                    <strong>⚠️ CRITICAL - HIPAA Requirements:</strong>
+                    <ul>
+                        <li>ALL calls must be recorded and encrypted</li>
+                        <li>Announce recording at call start: "This call may be recorded for quality and training purposes"</li>
+                        <li>Store recordings encrypted (AES-256)</li>
+                        <li>Access logs required for all PHI access</li>
+                        <li>Business Associate Agreement (BAA) needed with Twilio, OpenAI, storage providers</li>
+                        <li>No PHI in AI training data (disable OpenAI training)</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <h4>1. New vs Existing Patient Routing</h4>
+                    <div class="code-block">
+// AI System Prompt:
+"First, ask if they are a current patient or new patient.
+
+IF NEW PATIENT:
+- 'Welcome! I'll need some basic information to get started.'
+- Collect: Full name, DOB, phone, email, insurance provider
+- Ask reason for visit
+- Check if accepting new patients for that service
+- Send new patient forms via email/text
+- Schedule appointment (allow extra time for intake)
+
+IF EXISTING PATIENT:
+- 'Let me look up your information. What's your date of birth?'
+- Retrieve patient record from EHR
+- Greet by name: 'Hello [First Name], how can I help?'
+- Access previous visit history
+- Check insurance on file still valid"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Appointment Type Classification</h4>
+                    <div class="code-block">
+Appointment Types & Durations:
+
+DENTAL:
+- Emergency (toothache, broken tooth): 30 min, same-day priority
+- Cleaning/Hygiene: 60 min
+- New Patient Exam: 90 min
+- Filling: 60 min
+- Crown/Bridge: 90-120 min
+- Root Canal: 90 min
+
+CHIROPRACTIC:
+- Initial Consultation: 45 min
+- Adjustment: 15-30 min
+- Physical Therapy: 30-45 min
+
+THERAPY/COUNSELING:
+- Intake Session: 60 min
+- Standard Session: 50 min
+- Couples/Family: 90 min
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. Insurance Verification</h4>
+                    <div class="code-block">
+// Collect insurance information:
+"What insurance do you have?"
+→ Capture: Insurance company, member ID, group number
+
+// Check if in-network:
+const inNetworkProviders = [
+  "Blue Cross", "Aetna", "UnitedHealth", "Cigna"
+];
+
+if (inNetwork) {
+  "Great! We accept [Insurance]. Your estimated copay is $[X]."
+} else {
+  "We're out-of-network with [Insurance], but we can still 
+  see you. The cost will be $[X] and we'll provide a 
+  superbill for you to submit for reimbursement."
+}
+                    </div>
+                    <p>Integration: Check eligibility via Availity, Change Healthcare API</p>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. Emergency Dental/Pain Triage</h4>
+                    <div class="code-block">
+// Emergency Assessment (Dental):
+Pain Level Questions:
+1. "On a scale 1-10, how would you rate the pain?"
+2. "When did it start?"
+3. "Is there swelling or bleeding?"
+4. "Any fever?"
+
+IF severe (8-10) with swelling/fever:
+  → "This requires immediate attention. We have an opening 
+     at [earliest time today]. Can you come in?"
+
+IF moderate (5-7):
+  → Same day or next day appointment
+
+IF mild (1-4):
+  → Regular scheduling
+                    </div>
+                    <div class="warning">
+                        <strong>⚠️ Medical Disclaimer:</strong> AI must include: "I'm not providing medical advice. This is for scheduling purposes only. If you're experiencing a medical emergency, please call 911."
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. Automated Forms & Patient Intake</h4>
+                    <p>After scheduling, immediately send via SMS/Email:</p>
+                    <ul>
+                        <li>New Patient Registration Form</li>
+                        <li>Medical History Questionnaire</li>
+                        <li>Insurance Information Form</li>
+                        <li>HIPAA Privacy Notice & Consent</li>
+                        <li>Financial Policy Agreement</li>
+                    </ul>
+                    <div class="code-block">
+// Use FormStack, JotForm, or practice management system:
+Twilio SMS:
+"Hi [Name], please complete your forms before your 
+appointment: [secure link]. See you [Day] at [Time]!"
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>EHR/Practice Management:</strong> Dentrix, Eaglesoft, Athenahealth, DrChrono, SimplePractice</li>
+                    <li><strong>Insurance Verification:</strong> Availity, Office Ally</li>
+                    <li><strong>Forms:</strong> FormStack, JotForm, Intakeq</li>
+                    <li><strong>Payment:</strong> Practice management system or Stripe</li>
+                    <li><strong>Telehealth:</strong> Doxy.me, Zoom Healthcare</li>
+                </ul>
+
+                <h3>Prescription Refill Handling:</h3>
+                <div class="code-block">
+"I can help with prescription refills. What medication 
+do you need refilled?"
+
+→ Capture: Medication name, dosage, pharmacy
+→ Create task for provider to review
+→ "I've sent your request to Dr. [Name]. You'll receive 
+   a confirmation within 24 hours."
+
+// Route to secure message in EHR
+// Never promise immediate refill (requires provider approval)
+                </div>
+            </div>
+
+            <!-- 3. RESTAURANTS/CAFES -->
+            <div class="section" style="border-left: 4px solid #ff9ff3;">
+                <h2><span class="icon">🍕</span>3. RESTAURANTS/CAFES</h2>
+                
+                <div class="workflow-visual">
+                    <strong>Reservation Flow:</strong><br>
+                    📞 Call → 🍽️ Reservation/Takeout → 👥 Party Size → 📅 Date/Time → 📝 Special Requests → ✅ Confirm
+                </div>
+
+                <div class="tool-card">
+                    <h4>1. Reservation Management</h4>
+                    <div class="code-block">
+// AI System Prompt for Restaurant:
+"You are the friendly host at [Restaurant Name].
+When someone calls for a reservation:
+
+1. Ask: Date, time, party size
+2. Check availability in reservation system
+3. Offer alternatives if requested time is full
+4. Collect: Name, phone number
+5. Ask about special occasions (birthday, anniversary)
+6. Ask about seating preferences (indoor/outdoor, booth/table)
+7. Confirm all details
+8. Send SMS confirmation with:
+   - Date, time, party size
+   - Cancellation policy (24hr notice)
+   - Restaurant address & parking info"
+                    </div>
+
+                    <div class="code-block">
+// Table availability logic:
+const tables = {
+  twoTop: 8,
+  fourTop: 6,
+  sixTop: 3,
+  eightTop: 1
+};
+
+// Check availability with buffer times:
+// Dinner service: 2-hour table turns
+// Lunch service: 1-hour table turns
+
+if (partySize <= 2) checkTables('twoTop');
+else if (partySize <= 4) checkTables('fourTop');
+// etc.
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Takeout Order Taking</h4>
+                    <div class="code-block">
+// Menu integration approach:
+"What would you like to order?"
+
+→ Use OpenAI with menu context:
+Context: [Full menu with prices in JSON format]
+
+Customer: "I'll have the burger and fries"
+
+AI Response: "Great! Would you like our Classic Burger 
+($14) or Bacon Cheeseburger ($16)? And for the fries, 
+would you like regular or sweet potato (+$2)?"
+
+// Build order with modifiers:
+Order = {
+  items: [
+    {
+      name: "Classic Burger",
+      price: 14,
+      mods: ["no onions", "add cheese +$2"]
+    }
+  ],
+  subtotal: 16,
+  tax: 1.44,
+  total: 17.44
+}
+
+// Confirm & process:
+"Your total is $17.44. We accept card over the phone 
+or you can pay when you pick up. Which works for you?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. Dietary Restrictions & Allergies</h4>
+                    <div class="code-block">
+// Always ask about allergies:
+"Do you have any food allergies or dietary restrictions 
+I should know about?"
+
+Common restrictions to handle:
+- Vegetarian / Vegan
+- Gluten-free
+- Dairy-free
+- Nut allergies
+- Shellfish allergies
+
+// AI can suggest alternatives:
+"Our pasta dish contains gluten, but we can make it 
+with gluten-free noodles at no extra charge."
+                    </div>
+                    <div class="warning">
+                        <strong>⚠️ Allergy Disclaimer:</strong> "While we do our best to accommodate allergies, we cannot guarantee zero cross-contamination. Please inform your server if you have severe allergies."
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. Hours & Wait Times</h4>
+                    <div class="code-block">
+// Dynamic hours (check if currently open):
+const hours = {
+  monday: { open: "11:00", close: "21:00" },
+  tuesday: { open: "11:00", close: "21:00" },
+  // ... closed on specific holidays
+};
+
+// Real-time wait times:
+if (currentWaitTime > 0) {
+  "We're currently on a [30-45 minute] wait for walk-ins. 
+  Would you like me to add you to the waitlist?"
+}
+
+// Kitchen closing notifications:
+if (withinLastHour) {
+  "Just so you know, our kitchen closes at [9 PM]. 
+  Last orders are taken by 8:45 PM."
+}
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. POS & Delivery Integration</h4>
+                    <p><strong>POS Systems to integrate:</strong></p>
+                    <ul>
+                        <li>Toast POS (API available)</li>
+                        <li>Square (webhooks)</li>
+                        <li>Clover</li>
+                        <li>Lightspeed Restaurant</li>
+                    </ul>
+
+                    <p><strong>Delivery platforms:</strong></p>
+                    <div class="code-block">
+// Check if delivery or pickup:
+"Is this for pickup or delivery?"
+
+if (delivery) {
+  "What's your delivery address?"
+  → Verify in delivery zone
+  → Calculate delivery fee
+  → Estimated delivery time: 45-60 minutes
+  
+  // Can integrate with DoorDash Drive API for delivery
+}
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>Reservations:</strong> OpenTable, Resy, Yelp Reservations</li>
+                    <li><strong>POS:</strong> Toast, Square, Clover</li>
+                    <li><strong>Online Ordering:</strong> ChowNow, Grubhub, DoorDash</li>
+                    <li><strong>Loyalty:</strong> SpotOn, Punchh</li>
+                </ul>
+
+                <div class="pro-tip">
+                    <strong>💡 Pro Tip:</strong> Upsell opportunities: "Would you like to add an appetizer?" or "We have a special dessert today - shall I include one?"
+                </div>
+            </div>
+
+            <!-- 4. BEAUTY/WELLNESS -->
+            <div class="section" style="border-left: 4px solid #feca57;">
+                <h2><span class="icon">💅</span>4. BEAUTY/WELLNESS (Salons, Barbershops, Spas)</h2>
+                
+                <div class="tool-card">
+                    <h4>1. Service Menu with Duration & Pricing</h4>
+                    <div class="code-block">
+// Comprehensive service catalog:
+const services = {
+  haircut: {
+    women: { duration: 60, price: 65 },
+    men: { duration: 30, price: 35 },
+    children: { duration: 30, price: 25 }
+  },
+  color: {
+    single: { duration: 90, price: 120 },
+    highlights: { duration: 150, price: 180 },
+    balayage: { duration: 180, price: 250 }
+  },
+  nails: {
+    manicure: { duration: 45, price: 35 },
+    pedicure: { duration: 60, price: 55 },
+    gelManicure: { duration: 60, price: 55 }
+  }
+};
+
+// AI explains services:
+"We offer several color services. Single process color 
+is $120 and takes about 90 minutes. Highlights are $180 
+for 2.5 hours. Which interests you?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Stylist/Technician Matching</h4>
+                    <div class="code-block">
+// Ask for preferences:
+"Do you have a preferred stylist, or would you like me 
+to match you with someone who specializes in [service type]?"
+
+const stylists = {
+  sarah: {
+    specialties: ["color", "balayage"],
+    availability: "M, W, F, Sat"
+  },
+  mike: {
+    specialties: ["men's cuts", "fades"],
+    availability: "T, Th, Sat"
+  }
+};
+
+// First-time clients:
+"Since this is your first visit, I'll match you with 
+[Stylist] who specializes in [service]. You can request 
+them for future appointments too!"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. Cancellation Policy & Deposits</h4>
+                    <div class="code-block">
+// Communicate policy clearly:
+"Just so you know, we require 24-hour notice for 
+cancellations. For color services over $100, we require 
+a $25 deposit that's applied to your service."
+
+// Collect deposit via SMS payment link:
+Stripe Payment Link → Send via SMS
+"I've texted you a secure link to place your $25 deposit. 
+Once that's complete, your appointment is confirmed!"
+
+// No-show protection:
+Track no-shows → Flag in CRM → Require deposits for repeat offenders
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. Client Preference & Allergy Tracking</h4>
+                    <div class="code-block">
+// For returning clients, recall preferences:
+Customer Record:
+{
+  name: "Jessica Smith",
+  allergies: ["Ammonia sensitivity"],
+  preferences: {
+    lastColor: "7N Medium Blonde",
+    lastCut: "Shoulder length with layers",
+    preferredStylist: "Sarah"
+  },
+  notes: "Prefers Saturday mornings"
+}
+
+// AI personalizes:
+"Hi Jessica! I see you're due for a touch-up. Would you 
+like your usual color with Sarah on Saturday morning?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. Retail Upselling & Membership</h4>
+                    <div class="code-block">
+// Suggest retail products:
+After booking color service:
+"We have a color-safe shampoo that extends your color 
+by 2-3 weeks. It's $28 - would you like one?"
+
+// Promote memberships:
+For frequent visitors:
+"I notice you come in monthly. We have a VIP membership 
+that saves you 15% on all services and products for $25/month. 
+Interested in learning more?"
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>Booking Systems:</strong> Boulevard, Vagaro, Fresha, Mindbody</li>
+                    <li><strong>Payment Processing:</strong> Stripe, Square (for deposits)</li>
+                    <li><strong>Inventory:</strong> For retail product availability</li>
+                    <li><strong>Marketing:</strong> Mailchimp for client retention campaigns</li>
+                </ul>
+            </div>
+
+            <!-- 5. REAL ESTATE AGENTS -->
+            <div class="section" style="border-left: 4px solid #45aaf2;">
+                <h2><span class="icon">🏠</span>5. REAL ESTATE AGENTS</h2>
+                
+                <div class="tool-card">
+                    <h4>1. Lead Qualification</h4>
+                    <div class="code-block">
+// AI System Prompt for Real Estate:
+"You are a lead qualifier for [Agent Name], a real estate 
+agent in [City]. Your job is to gather key information:
+
+BUYER QUALIFICATION:
+1. Are you looking to buy or rent?
+2. What's your timeline? (Just browsing, 0-3 months, 3-6 months, 6+ months)
+3. What's your budget range?
+4. Are you pre-approved for a mortgage?
+5. What areas are you interested in?
+6. How many bedrooms/bathrooms?
+7. Any must-haves? (garage, yard, school district)
+
+SELLER QUALIFICATION:
+1. What's your property address?
+2. Why are you thinking of selling?
+3. What's your ideal timeline?
+4. Do you have a price in mind?
+5. Is your home currently listed?
+6. Will you need to buy another home?
+
+Tag leads: Hot/Warm/Cold based on timeline and readiness."
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Property Inquiry Handling</h4>
+                    <div class="code-block">
+// When caller asks about specific property:
+"You're calling about [Address]? Great! Let me pull up 
+those details for you."
+
+// MLS Integration (via API):
+Property Details:
+- Price: $450,000
+- Beds: 3 / Baths: 2.5
+- Sq Ft: 2,100
+- Year Built: 2015
+- Key Features: Updated kitchen, finished basement
+
+"This home is listed at $450,000. It has 3 bedrooms, 
+2.5 baths, and 2,100 square feet. Would you like to 
+schedule a showing?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. Showing Coordination</h4>
+                    <div class="code-block">
+// Check agent calendar + property availability:
+"I have the following times available for a showing:
+- Tomorrow at 2 PM
+- Friday at 10 AM  
+- Saturday at 11 AM
+
+Which works best for you?"
+
+// Send showing confirmation:
+SMS: "Your showing is confirmed for [Property Address] 
+on [Date] at [Time]. [Agent Name] will meet you there. 
+If you need to reschedule, reply RESCHEDULE."
+
+// Add to agent's calendar (Google/Outlook)
+// Notify seller/listing agent if applicable
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. CRM Integration & Lead Routing</h4>
+                    <div class="code-block">
+// Popular Real Estate CRMs:
+const crmIntegrations = [
+  "Follow Up Boss",
+  "LionDesk",
+  "BoomTown",
+  "Zillow Premier Agent CRM",
+  "kvCORE"
+];
+
+// Create lead in CRM:
+POST to CRM API:
+{
+  name: "John Doe",
+  phone: "555-1234",
+  email: "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="553f3a3d3b15302d34382539307b363a38">[email&#160;protected]</a>",
+  type: "Buyer",
+  timeline: "0-3 months",
+  budget: "400-500k",
+  areas: ["Downtown", "Suburbs"],
+  source: "AI Voice Agent",
+  leadScore: "Hot",
+  assignedTo: "Agent ID"
+}
+
+// Trigger automated drip campaign in CRM
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. Automated Follow-Up Sequences</h4>
+                    <div class="code-block">
+// Post-showing follow-up (automated):
+Day 1: "Hi [Name], how did you like [Property]? 
+        Would you like to see similar homes?"
+
+Day 3: Email with comparable properties
+
+Day 7: "Just checking in - are you still in the market? 
+        Several new listings just came up in [Area]."
+
+// CMA (Comparative Market Analysis) delivery:
+"I've prepared a market analysis for your home. 
+I'll email it to you shortly. When would you like 
+to discuss the details?"
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>MLS:</strong> IDX feeds for property data</li>
+                    <li><strong>CRM:</strong> Follow Up Boss, LionDesk, kvCORE</li>
+                    <li><strong>Calendar:</strong> Google Calendar, Calendly</li>
+                    <li><strong>Document Signing:</strong> DocuSign, DotLoop</li>
+                    <li><strong>Marketing:</strong> Market Leader, BoldTrail</li>
+                </ul>
+            </div>
+
+            <!-- 6. AUTO REPAIR SHOPS -->
+            <div class="section" style="border-left: 4px solid #2d3436;">
+                <h2><span class="icon">🚗</span>6. AUTO REPAIR SHOPS</h2>
+                
+                <div class="tool-card">
+                    <h4>1. Vehicle Information Collection</h4>
+                    <div class="code-block">
+// Capture vehicle details:
+"To help diagnose the issue, I need some information 
+about your vehicle:
+
+1. Year, make, and model?
+2. Current mileage?
+3. Do you know your VIN? (optional but helpful)
+
+// Parse natural language:
+Customer: "2018 Toyota Camry"
+AI extracts: { year: 2018, make: "Toyota", model: "Camry" }
+
+// Look up in shop management system:
+→ Check if existing customer
+→ Pull service history
+→ Identify common issues for that vehicle
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Issue Diagnosis & Severity</h4>
+                    <div class="code-block">
+// Symptom-based triage:
+"Can you describe what's happening with your vehicle?"
+
+Common issues AI can identify:
+- Check Engine Light → "What code/message is displayed?"
+- Strange noises → "When does it happen? Acceleration, braking, turning?"
+- Leaking fluids → "What color is the fluid?"
+- Won't start → "Does it click, crank, nothing?"
+- Overheating → "Is the temp gauge in the red?"
+
+// Severity assessment:
+CRITICAL (unsafe to drive):
+- Brake failure
+- Smoking/fire
+- Complete power loss
+→ "Do not drive the vehicle. We can arrange a tow."
+
+URGENT (drive carefully):
+- Check engine light + rough running
+- Loud noises
+- Fluid leaks
+→ "You can drive it here, but please drive carefully."
+
+NON-URGENT:
+- Routine maintenance
+- Minor cosmetic issues
+→ Schedule at customer's convenience
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. Service Scheduling Options</h4>
+                    <div class="code-block">
+// Offer appropriate service types:
+
+DROP-OFF SERVICE:
+"You can drop your car off anytime after 7 AM. 
+We'll call you with a diagnostic by noon. 
+Will you need a ride back home/work?"
+
+WAIT SERVICE (for quick jobs):
+"This sounds like an oil change. We can do that 
+while you wait - takes about 30-45 minutes."
+
+APPOINTMENT SCHEDULING:
+"I can schedule a full diagnostic for [Date/Time]. 
+Plan for about 2 hours. We charge $89 for the diagnostic, 
+which is waived if you proceed with repairs."
+
+LOANER CAR AVAILABILITY:
+"We have loaner vehicles available for jobs taking 
+more than 4 hours. Would you need one?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. Estimate & Approval Process</h4>
+                    <div class="code-block">
+// Set expectations for estimates:
+"Based on what you've described, this could be 
+[Issue A] or [Issue B]. 
+
+If it's [Issue A]: Typically $200-400
+If it's [Issue B]: Typically $600-900
+
+Once we diagnose it, we'll call with an exact quote 
+before starting any work. Sound good?"
+
+// Approval workflow:
+1. Diagnostic completed → Tech creates estimate in shop system
+2. AI calls customer with quote
+3. Customer approves/declines via phone or SMS link
+4. If approved → Work begins
+5. If additional work needed → Another approval call
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. Status Updates & Completion</h4>
+                    <div class="code-block">
+// Proactive status updates via SMS:
+9:00 AM: "Your vehicle is in our bay. Diagnostic in progress."
+11:30 AM: "Diagnostic complete. You need [repair]. $450. 
+           Approve? Reply YES or call us."
+2:00 PM: "Work completed! Your car is ready. Total: $450. 
+          Pick up anytime before 6 PM."
+
+// Post-service:
+Next day: "How's your [Vehicle] running? Any concerns?"
++3 months: "Your [Vehicle] is due for an oil change. 
+            Schedule now?"
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>Shop Management:</strong> Tekmetric, Shop-Ware, Mitchell 1</li>
+                    <li><strong>Parts Lookup:</strong> RockAuto API, AutoZone B2B</li>
+                    <li><strong>Payment:</strong> Stripe, Square, PayPal</li>
+                    <li><strong>Towing:</strong> Integrate with local tow companies</li>
+                </ul>
+            </div>
+
+            <!-- 7. GYMS/FITNESS STUDIOS -->
+            <div class="section" style="border-left: 4px solid #e74c3c;">
+                <h2><span class="icon">💪</span>7. GYMS/FITNESS STUDIOS</h2>
+                
+                <div class="tool-card">
+                    <h4>1. Membership Inquiry Handling</h4>
+                    <div class="code-block">
+// Membership tier explanation:
+"We have three membership options:
+
+BASIC - $29/month
+- Access to gym floor
+- Locker room & showers
+- No commitment
+
+PREMIUM - $49/month  
+- Everything in Basic
+- Unlimited group classes
+- Guest passes (2/month)
+
+ELITE - $79/month
+- Everything in Premium
+- 2 personal training sessions/month
+- Nutrition coaching
+
+We also offer a FREE 7-day trial. Interested?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Class Booking System</h4>
+                    <div class="code-block">
+// Integration with Mindbody/Zen Planner:
+"What type of class are you interested in?"
+
+Classes Schedule:
+- Yoga: M/W/F 6 AM, 6 PM
+- Spin: T/Th/Sat 7 AM, 5:30 PM
+- HIIT: M/W/F 5:30 AM, 12 PM, 7 PM
+- Strength: T/Th 6 AM, 6 PM
+
+"I have Yoga available tomorrow at 6 PM. 
+There are 3 spots left. Want to reserve one?"
+
+// Handle waitlist:
+if (classFull) {
+  "That class is full, but I can add you to the waitlist. 
+  You'll get a text if a spot opens up."
+}
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. New Member Onboarding</h4>
+                    <div class="code-block">
+// Fitness goal assessment:
+"What are your main fitness goals?"
+- Weight loss
+- Muscle gain
+- General fitness
+- Athletic performance
+- Rehabilitation/injury recovery
+
+"Great! Based on your goals, I recommend starting with 
+[class types]. We also offer a FREE orientation session 
+where a trainer will show you around and create a 
+personalized plan. When works for you?"
+
+// Send onboarding sequence:
+Day 1: Welcome email + gym rules
+Day 2: Class schedule + app download link
+Day 3: Personal training offer
+Week 2: "How's it going? Any questions?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. Billing & Account Management</h4>
+                    <div class="code-block">
+// Handle common billing questions:
+"When is my next payment?"
+→ Look up in billing system: "Your next charge is $49 on March 15th"
+
+"Can I freeze my membership?"
+→ "Yes, we allow a 30-day freeze twice per year for $10/month. 
+   When would you like it to start?"
+
+"How do I cancel?"
+→ "We require 30-day notice. Your last billing would be [date]. 
+   Is there anything we can do to keep you as a member?"
+
+// Failed payment recovery:
+"Your payment didn't go through. Can you update your 
+card info? Here's a secure link: [URL]"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. Retention & Upselling</h4>
+                    <div class="code-block">
+// Track engagement:
+if (checkIns < 2 in last 30 days) {
+  → "We haven't seen you in a while! Everything okay? 
+     We have some new classes you might enjoy."
+}
+
+// Upsell opportunities:
+Basic member taking classes:
+→ "You've been to 8 classes this month! Did you know 
+   you'd save money with our Premium membership? 
+   It's unlimited classes for $49/month."
+
+// Personal training upsell:
+"I see you're working on [goal]. Our trainers specialize 
+in that. Want to try a complimentary PT session?"
+
+// Referral program:
+"Know someone who'd love our gym? Refer a friend and 
+you both get a free month!"
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>Gym Management:</strong> Mindbody, Zen Planner, Glofox, Wodify</li>
+                    <li><strong>Billing:</strong> Stripe, PaySimple (recurring)</li>
+                    <li><strong>Check-In System:</strong> Kisi, Barcode scanning</li>
+                    <li><strong>Wearables:</strong> MyZone, Polar for class tracking</li>
+                </ul>
+            </div>
+
+            <!-- 8. SMALL INSURANCE AGENCIES -->
+            <div class="section" style="border-left: 4px solid #f39c12;">
+                <h2><span class="icon">🛡️</span>8. SMALL INSURANCE AGENCIES</h2>
+                
+                <div class="tool-card">
+                    <h4>1. Quote Request Handling</h4>
+                    <div class="code-block">
+// Identify insurance type:
+"What type of insurance are you looking for?"
+- Auto
+- Home/Renters
+- Life
+- Business/Commercial
+- Health
+
+// AUTO INSURANCE data collection:
+"I'll need some information for your auto quote:
+1. Year, make, and model of vehicle?
+2. Your age and driving history?
+3. Current insurance company (if any)?
+4. What coverage level? (Liability, Full Coverage)"
+
+// Create quote request in Agency Management System
+// Assign to licensed agent for follow-up
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>2. Policy Information & ID Cards</h4>
+                    <div class="code-block">
+// For existing customers:
+"What's your policy number or date of birth?"
+
+→ Look up in AMS (Applied Epic, EZLynx, Hawksoft)
+→ Verify identity
+
+"I found your policy. What do you need help with?"
+- Coverage questions
+- ID card (send via email/SMS)
+- Payment information
+- Claims status
+- Policy changes
+
+// Email insurance card:
+"I'm emailing your insurance ID card now. 
+You should receive it in the next few minutes."
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>3. Claims Reporting (FNOL)</h4>
+                    <div class="code-block">
+// First Notice of Loss intake:
+"I'm sorry to hear about your claim. Let me get 
+some basic information:
+
+1. What happened? (Accident, theft, damage, etc.)
+2. When did it occur?
+3. Location?
+4. Anyone injured?
+5. Police report filed?
+6. Other parties involved?
+
+I'm creating a claim file now. A claims adjuster 
+will contact you within 24 hours at [phone number]. 
+Your claim number is [XXXXX]."
+
+// Route to carrier's claim system
+// Send confirmation SMS with claim number
+                    </div>
+                    <div class="warning">
+                        <strong>⚠️ Disclaimer:</strong> "I'm gathering information to start your claim. An adjuster will review coverage and determine next steps."
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>4. Payment & Billing</h4>
+                    <div class="code-block">
+// Handle payment questions:
+"Your next payment of $127 is due on March 15th. 
+You're set up for automatic payment."
+
+"Want to make a payment now?"
+→ Transfer to payment line or send payment link
+
+// Past due handling:
+"Your policy is at risk of cancellation due to 
+non-payment. Can I help you make a payment today 
+to keep your coverage active?"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h4>5. Compliance Requirements</h4>
+                    <div class="warning">
+                        <strong>⚠️ CRITICAL - Insurance Compliance:</strong>
+                        <ul>
+                            <li>All calls must include: "This call may be recorded"</li>
+                            <li>AI cannot sell insurance (requires licensed agent)</li>
+                            <li>AI can gather info, schedule appointments, provide policy info</li>
+                            <li>State-specific regulations apply</li>
+                            <li>Transfer to licensed agent for quotes/binding/changes</li>
+                            <li>TCPA compliance for outbound calls/texts</li>
+                        </ul>
+                    </div>
+                    <div class="code-block">
+// Example compliant workflow:
+AI: Gathers quote information
+AI: "Based on what you've told me, I'll have 
+     [Licensed Agent Name] call you within 1 hour 
+     with your quote. They're licensed in [State]."
+Agent: Reviews, quotes, sells policy
+                    </div>
+                </div>
+
+                <h3>Required Integrations:</h3>
+                <ul>
+                    <li><strong>Agency Management:</strong> Applied Epic, EZLynx, Hawksoft, QQCatalyst</li>
+                    <li><strong>Carrier Integration:</strong> Direct APIs where available</li>
+                    <li><strong>Payment Processing:</strong> Stripe, authorize.net</li>
+                    <li><strong>Compliance:</strong> Call recording with retention policies</li>
+                </ul>
+            </div>
+
+            <!-- ROI Calculator -->
+            <div class="section">
+                <h2><span class="icon">📊</span>ROI Calculator by Industry</h2>
+                <p>Calculate your potential return on investment with an AI voice agent:</p>
+
+                <div class="tool-card">
+                    <h3>🔧 Home Services (HVAC, Plumbing, Electricians)</h3>
+                    <div class="code-block">
+WITHOUT AI Voice Agent:
+- Receptionist salary: $35,000/year ($2,917/month)
+- Missed calls during busy hours: 40/month @ $200 avg job = $8,000/month lost
+- After-hours missed calls: 20/month @ $350 avg = $7,000/month lost
+Total Annual Cost: $35,000 + $180,000 missed revenue = $215,000
+
+WITH AI Voice Agent:
+- Monthly cost: ~$150 (500 calls at $0.30/call)
+- Annual cost: $1,800
+- Capture 90% of missed calls: $162,000 additional revenue
+- ROI: $162,000 - $1,800 = $160,200 net gain
+- Payback period: Less than 1 week
+
+✅ 8,900% ROI in year 1
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🦷 Dental/Medical Clinics</h3>
+                    <div class="code-block">
+WITHOUT AI Voice Agent:
+- Front desk staff (2 people): $60,000/year
+- No-show rate: 15% of appointments = $45,000/year lost
+- After-hours appointment requests missed: $30,000/year
+
+WITH AI Voice Agent:
+- Monthly cost: $200 (includes HIPAA-compliant storage)
+- Annual cost: $2,400
+- Reduce no-shows by 50% (automated reminders): $22,500 saved
+- Capture after-hours bookings: $27,000 gained
+- Reduce staff hours by 20%: $12,000 saved
+- Total annual benefit: $61,500
+- ROI: $61,500 - $2,400 = $59,100 net gain
+
+✅ 2,462% ROI in year 1
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🍕 Restaurants/Cafes</h3>
+                    <div class="code-block">
+WITHOUT AI Voice Agent:
+- Staff time on phone reservations: 10 hrs/week @ $15/hr = $7,800/year
+- Missed calls during rush: 30/week @ $45 avg = $70,200/year
+- No-show reservations: 10/week @ $120 = $62,400/year
+
+WITH AI Voice Agent:
+- Monthly cost: $180 (600 calls)
+- Annual cost: $2,160
+- Capture missed calls: $63,180 additional revenue (90% capture)
+- Reduce no-shows 60% (deposit system): $37,440 saved
+- Staff time freed for service: $7,800 saved
+- Total benefit: $108,420
+- ROI: $108,420 - $2,160 = $106,260 net gain
+
+✅ 4,918% ROI in year 1
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>💅 Beauty/Wellness (Salons, Spas)</h3>
+                    <div class="code-block">
+WITHOUT AI Voice Agent:
+- Receptionist: $30,000/year
+- No-show rate: 20% = $36,000/year lost
+- Last-minute cancellations: $24,000/year lost
+- Missed rebooking opportunities: $18,000/year
+
+WITH AI Voice Agent:
+- Monthly cost: $160
+- Annual cost: $1,920
+- Reduce no-shows by 70% (deposits + reminders): $25,200 saved
+- Fill cancellations from waitlist: $16,800 saved
+- Automated rebooking: $14,400 gained
+- Reduce receptionist hours 30%: $9,000 saved
+- Total benefit: $65,400
+- ROI: $65,400 - $1,920 = $63,480
+
+✅ 3,306% ROI in year 1
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🏠 Real Estate Agents</h3>
+                    <div class="code-block">
+WITHOUT AI Voice Agent:
+- Virtual assistant: $2,000/month = $24,000/year
+- Missed leads after hours: 15/month @ $8,000 avg commission = $120,000/year
+- Slow response time (leads go cold): $45,000/year lost
+
+WITH AI Voice Agent:
+- Monthly cost: $120
+- Annual cost: $1,440
+- Capture 80% of after-hours leads: $96,000 gained
+- Instant qualification = faster closings: $30,000 gained
+- Eliminate VA cost: $24,000 saved
+- Total benefit: $150,000
+- ROI: $150,000 - $1,440 = $148,560
+
+✅ 10,317% ROI in year 1
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <strong>Average ROI Across All Industries: 5,000% - 10,000% in Year 1</strong><br>
+                    Most businesses see payback within the first month.
+                </div>
+            </div>
+
+            <!-- Sample Conversation Scripts -->
+            <div class="section">
+                <h2><span class="icon">💬</span>Sample Conversation Scripts</h2>
+                <p>Real-world examples of how your AI voice agent will handle calls:</p>
+
+                <div class="tool-card">
+                    <h3>🔧 HVAC Emergency Call</h3>
+                    <div class="code-block">
+AI: "Thank you for calling Arctic Air Heating & Cooling. 
+    This is our AI assistant. How can I help you today?"
+
+Customer: "My heat isn't working and it's freezing!"
+
+AI: "I understand - no heat is definitely an emergency, 
+    especially in this weather. Let me get a technician 
+    dispatched right away. What's your address?"
+
+Customer: "123 Main Street, apartment 4B"
+
+AI: "Perfect, that's in our service area. Can I get 
+    your name and best callback number?"
+
+Customer: "John Smith, 555-0123"
+
+AI: "Thanks, John. I'm dispatching our on-call technician 
+    now. They'll arrive within 60-90 minutes. The emergency 
+    service call is $149, plus any parts needed. The 
+    technician will give you an exact quote before starting 
+    work. You'll get a text with their photo, name, and 
+    ETA in just a moment. Is there anything else I can 
+    help with?"
+
+Customer: "No, that's it. Thanks!"
+
+AI: "You're welcome! Stay warm, and we'll have someone 
+    there soon. Goodbye!"
+
+[Auto-sends SMS: "Your emergency service call is confirmed. 
+Technician Mike Johnson will arrive between 7:30-9:00 PM. 
+Track his location: [link]"]
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🦷 Dental Appointment Booking</h3>
+                    <div class="code-block">
+AI: "Good morning! Thanks for calling Bright Smile Dentistry. 
+    Are you a current patient or would you like to become one?"
+
+Customer: "I'm a current patient."
+
+AI: "Great! What's your date of birth so I can look you up?"
+
+Customer: "March 15th, 1985"
+
+AI: "Perfect, I found you, Sarah. Welcome back! How can 
+    I help you today?"
+
+Customer: "I need a cleaning."
+
+AI: "Absolutely. Our hygienist has availability next Tuesday 
+    at 2 PM or Thursday at 10 AM. Which works better?"
+
+Customer: "Tuesday at 2."
+
+AI: "Perfect! I've booked you for Tuesday, March 12th at 
+    2 PM with Jessica, our hygienist. Your insurance on 
+    file is Blue Cross - that's still current, right?"
+
+Customer: "Yes."
+
+AI: "Great! Your estimated copay will be $25. I'm sending 
+    you a text confirmation right now with a link to update 
+    your health history form. Please complete it before your 
+    appointment. Anything else I can help with?"
+
+Customer: "Nope, that's it!"
+
+AI: "See you Tuesday, Sarah! Have a great day!"
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>🍕 Restaurant Reservation</h3>
+                    <div class="code-block">
+AI: "Thanks for calling Bella Italia. How can I help you?"
+
+Customer: "I'd like to make a reservation for Friday night."
+
+AI: "Wonderful! How many people?"
+
+Customer: "Four people."
+
+AI: "And what time were you thinking?"
+
+Customer: "7 o'clock?"
+
+AI: "Let me check... I have 6:45 PM or 7:30 PM available 
+    for a party of four. Which would you prefer?"
+
+Customer: "7:30 works."
+
+AI: "Perfect! Can I get your name and phone number?"
+
+Customer: "Maria Rodriguez, 555-0199"
+
+AI: "Thank you, Maria. Is this for a special occasion?"
+
+Customer: "Yes, it's my husband's birthday."
+
+AI: "How wonderful! We'll make sure to make it special. 
+    Would you prefer indoor seating or our heated patio?"
+
+Customer: "Patio sounds nice."
+
+AI: "Excellent choice! I have you down for Friday at 7:30 PM, 
+    party of four on the patio for a birthday celebration. 
+    You'll receive a confirmation text shortly. Just so 
+    you know, we require 24-hour notice for cancellations. 
+    Is there anything else?"
+
+Customer: "That's all, thank you!"
+
+AI: "Can't wait to see you Friday! Ciao!"
+
+[Auto-sends: "Your reservation at Bella Italia: Friday 7:30 PM, 
+party of 4, patio seating. Birthday celebration! To cancel: 
+reply CANCEL. See you soon! 🎂"]
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Quality Optimization -->
+            <div class="section">
+                <h2><span class="icon">🎙️</span>Voice Quality Optimization</h2>
+                <p>Make your AI agent sound natural and professional:</p>
+
+                <div class="tool-card">
+                    <h3>ElevenLabs Voice Settings (Recommended)</h3>
+                    <div class="code-block">
+// Best settings for business voice agents:
+
+Voice Selection:
+- "Rachel" - Professional female, American accent
+- "Adam" - Professional male, American accent  
+- "Antoni" - Friendly male, slight warmth
+- "Bella" - Energetic female, great for restaurants/retail
+
+Voice Settings:
+{
+  "stability": 0.75,        // Higher = more consistent (recommended: 0.7-0.8)
+  "similarity_boost": 0.75, // Higher = closer to original voice
+  "style": 0.35,            // Lower = more neutral (business appropriate)
+  "use_speaker_boost": true // Clearer audio quality
+}
+
+// For different industries:
+Medical/Legal: stability: 0.85, style: 0.2 (very professional)
+Restaurants/Retail: stability: 0.65, style: 0.5 (more expressive)
+Emergency Services: stability: 0.8, style: 0.25 (calm, clear)
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Speech Pacing & Natural Pauses</h3>
+                    <div class="code-block">
+// Add natural pauses in AI responses using SSML:
+
+Poor (robotic):
+"I've booked your appointment for Tuesday at 2 PM with 
+Dr. Smith at 123 Main Street."
+
+Better (natural):
+"I've booked your appointment for Tuesday... at 2 PM... 
+with Dr. Smith... at 123 Main Street. <break time='500ms'/> 
+Does that work for you?"
+
+// SSML examples for ElevenLabs/Google TTS:
+<speak>
+  I understand. <break time="300ms"/>
+  Let me look that up for you. <break time="500ms"/>
+  <prosody rate="slow">
+    Your total is <emphasis level="moderate">$47.50</emphasis>.
+  </prosody>
+</speak>
+
+// Use emphasis for important info:
+- Prices, dates, times
+- Confirmation numbers
+- Addresses
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Handling Background Noise</h3>
+                    <div class="code-block">
+// Deepgram noise cancellation settings:
+
+{
+  "model": "nova-2",
+  "smart_format": true,
+  "punctuate": true,
+  "diarize": false,  // Single speaker
+  "noise_reduction": true,  // ← Critical for phone calls
+  "profanity_filter": false,
+  "redact": ["pci", "ssn"]  // Auto-redact sensitive data
+}
+
+// If caller is in loud environment:
+AI: "I'm having a little trouble hearing you. Are you 
+    able to move to a quieter area, or would you prefer 
+    I call you back when you're somewhere quieter?"
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics & Reporting -->
+            <div class="section">
+                <h2><span class="icon">📈</span>Analytics & Reporting</h2>
+                <p>Track performance and optimize your voice agent:</p>
+
+                <div class="tool-card">
+                    <h3>Key Metrics to Track</h3>
+                    <div class="code-block">
+// Essential KPIs for voice agents:
+
+1. Call Volume Metrics:
+   - Total calls received
+   - Calls by time of day
+   - Calls by day of week
+   - Average call duration
+
+2. Conversion Metrics:
+   - Appointments booked
+   - Leads captured
+   - Orders placed
+   - Conversion rate (completed actions / total calls)
+
+3. Quality Metrics:
+   - Call completion rate (didn't hang up)
+   - Transfer to human rate (AI couldn't handle)
+   - Customer satisfaction score (post-call survey)
+   - Average response time
+
+4. Cost Metrics:
+   - Cost per call
+   - Cost per conversion
+   - Total monthly spend
+   - ROI (revenue attributed - costs)
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Building a Dashboard in n8n</h3>
+                    <div class="code-block">
+// Store call data in Airtable/Google Sheets:
+
+After each call, log:
+{
+  timestamp: "2026-02-04 14:30:00",
+  caller_id: "555-0123",
+  duration: 145, // seconds
+  intent: "appointment_booking",
+  outcome: "success",
+  appointment_date: "2026-02-10",
+  revenue_attributed: 150,
+  ai_cost: 0.42,
+  transferred_to_human: false,
+  sentiment: "positive"
+}
+
+// Create weekly summary emails:
+Subject: "Voice Agent Weekly Report"
+
+This week:
+- 247 calls received (+12% vs last week)
+- 198 appointments booked (80% conversion)
+- $29,700 revenue attributed
+- $124 total AI costs
+- ROI: 239x
+- Top calling time: Tue/Thu 2-4 PM
+- Customer satisfaction: 4.7/5
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>A/B Testing Prompts</h3>
+                    <div class="code-block">
+// Test different approaches to improve conversion:
+
+Variant A (Direct):
+"What date works best for your appointment?"
+
+Variant B (Choice):
+"I have Tuesday or Thursday available. Which is better?"
+
+// Track which converts better:
+if (Math.random() < 0.5) {
+  usePromptVariantA();
+  logTest("variant_a", outcome);
+} else {
+  usePromptVariantB();
+  logTest("variant_b", outcome);
+}
+
+// After 100 calls each, compare:
+Variant A: 68% conversion
+Variant B: 82% conversion ← Winner!
+
+// Roll out winning variant to all calls
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scaling Guide -->
+            <div class="section">
+                <h2><span class="icon">📡</span>Scaling to Handle High Volume</h2>
+                <p>Grow from 10 calls/day to 1000+ calls/day:</p>
+
+                <div class="tool-card">
+                    <h3>Stage 1: Getting Started (0-50 calls/day)</h3>
+                    <div class="code-block">
+Setup:
+- n8n Cloud (Starter plan - $20/month)
+- Single workflow
+- 1 phone number
+- Manual monitoring
+
+Costs: ~$150/month
+Can handle: Up to 50 calls/day comfortably
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Stage 2: Growing (50-200 calls/day)</h3>
+                    <div class="code-block">
+Upgrades needed:
+- n8n Cloud (Pro plan - $50/month) or self-hosted
+- Add error handling and retry logic
+- Implement queue system for peak times
+- Add backup phone numbers
+- Set up automated alerts for failures
+
+Costs: ~$400/month
+Can handle: 200 calls/day
+Staff needed: Part-time monitoring (5 hrs/week)
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Stage 3: Scaling (200-1000 calls/day)</h3>
+                    <div class="code-block">
+Infrastructure:
+- Self-hosted n8n on dedicated server
+- Load balancer for multiple n8n instances
+- Redis for queue management
+- PostgreSQL for call logging
+- Multiple Twilio phone numbers (reduce limits)
+
+// Queue management for high volume:
+const queue = new Queue('incoming-calls', {
+  redis: {
+    host: 'localhost',
+    port: 6379
+  }
+});
+
+// Process calls with concurrency limit:
+queue.process(10, async (job) => {
+  await handleCall(job.data);
+});
+
+Costs: ~$1,500/month
+Can handle: 1,000+ calls/day
+Staff needed: Full-time DevOps engineer
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Handling Peak Times</h3>
+                    <div class="code-block">
+// Auto-scale during busy periods:
+
+Peak times identified:
+- Mondays 9-11 AM
+- Lunch hours 12-1 PM  
+- Fridays 2-4 PM
+
+Solutions:
+1. Queue callers with hold music
+   "All assistants are currently helping other callers. 
+   Your estimated wait time is 2 minutes."
+
+2. Spin up additional n8n workers
+   (if self-hosted with Docker Swarm/Kubernetes)
+
+3. Fallback to human operators
+   if (queueLength > 20) {
+     transferToHuman();
+   }
+
+4. SMS callback option
+   "We're experiencing high call volume. Would you 
+   like us to call you back in 15 minutes?"
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Deep Dive -->
+            <div class="section">
+                <h2><span class="icon">🔒</span>Security Best Practices (Expanded)</h2>
+                
+                <div class="tool-card">
+                    <h3>API Key Management</h3>
+                    <div class="code-block">
+// NEVER do this:
+const apiKey = "sk-abc123..."; // ❌ Hardcoded
+
+// ALWAYS use n8n credentials manager:
+1. Go to n8n → Credentials
+2. Add new credential type
+3. Store API key encrypted
+4. Reference in nodes: {{ $credentials.openai.apiKey }}
+
+// Rotate keys every 90 days
+// Use different keys for dev/staging/production
+// Monitor API usage for anomalies
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Data Encryption</h3>
+                    <div class="code-block">
+// Call recordings - encrypt at rest:
+const crypto = require('crypto');
+const algorithm = 'aes-256-gcm';
+
+function encryptRecording(audioBuffer, key) {
+  const iv = crypto.randomBytes(16);
+  const cipher = crypto.createCipheriv(algorithm, key, iv);
+  
+  const encrypted = Buffer.concat([
+    cipher.update(audioBuffer),
+    cipher.final()
+  ]);
+  
+  return {
+    encrypted,
+    iv,
+    authTag: cipher.getAuthTag()
+  };
+}
+
+// Store encrypted in S3 with:
+- Server-side encryption (SSE-S3)
+- Bucket versioning enabled
+- MFA delete enabled
+- Access logs enabled
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>PCI Compliance (Payment Card Data)</h3>
+                    <div class="warning">
+                        <strong>⚠️ CRITICAL:</strong>
+                        <ul>
+                            <li>NEVER store credit card numbers in n8n workflows</li>
+                            <li>NEVER log full card numbers</li>
+                            <li>Use Twilio Pay or Stripe Terminal for secure collection</li>
+                            <li>AI should pause recording during payment</li>
+                        </ul>
+                    </div>
+                    <div class="code-block">
+// Secure payment collection:
+
+AI: "I'll need to collect your payment information. 
+    For security, I'm transferring you to our secure 
+    payment system. Please enter your card details 
+    using your phone's keypad."
+
+// Use Twilio Pay:
+<Pay chargeAmount="50.00"
+     action="/payment-complete" />
+
+// Card data never touches your n8n workflow
+// You receive only: payment_successful: true/false
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Rate Limiting & DDoS Protection</h3>
+                    <div class="code-block">
+// Prevent abuse with rate limits:
+
+// In n8n workflow, add rate check:
+const Redis = require('redis');
+const redis = Redis.createClient();
+
+async function checkRateLimit(phoneNumber) {
+  const key = `rate_limit:${phoneNumber}`;
+  const count = await redis.incr(key);
+  
+  if (count === 1) {
+    await redis.expire(key, 3600); // 1 hour window
+  }
+  
+  if (count > 10) { // Max 10 calls per hour
+    return {
+      allowed: false,
+      message: "Too many calls. Please try again in 1 hour."
+    };
+  }
+  
+  return { allowed: true };
+}
+
+// Twilio also offers built-in rate limiting
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Language Expanded -->
+            <div class="section">
+                <h2><span class="icon">🌍</span>Multi-Language Setup (Expanded)</h2>
+                
+                <div class="tool-card">
+                    <h3>Automatic Language Detection</h3>
+                    <div class="code-block">
+// Deepgram auto-detect language:
+{
+  "model": "nova-2",
+  "detect_language": true,  // Auto-detect from 100+ languages
+  "language": "multi"
+}
+
+// Response from Deepgram includes detected language:
+{
+  "transcript": "Hola, necesito hacer una reserva",
+  "language": "es"  // Spanish detected
+}
+
+// Route to appropriate AI prompt:
+const prompts = {
+  en: "You are a helpful assistant...",
+  es: "Eres un asistente útil...",
+  fr: "Vous êtes un assistant utile...",
+  de: "Sie sind ein hilfreicher Assistent..."
+};
+
+const systemPrompt = prompts[detectedLanguage] || prompts.en;
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Language-Specific Prompts</h3>
+                    <div class="code-block">
+// Spanish (Restaurant example):
+"Eres el anfitrión amable de [Restaurante]. 
+Cuando alguien llama para hacer una reserva:
+
+1. Pregunta: fecha, hora, número de personas
+2. Verifica disponibilidad
+3. Recopila: nombre, número de teléfono
+4. Pregunta sobre preferencias de asiento
+5. Confirma todos los detalles en español
+6. Envía SMS de confirmación en español"
+
+// Cultural considerations:
+Spanish: More formal greetings, use "usted"
+French: Politeness is critical
+German: Direct and efficient
+Mandarin: Respect for elders, titles important
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Multi-Language Voice Selection</h3>
+                    <div class="code-block">
+// ElevenLabs supports multiple languages:
+
+const voices = {
+  en: "Rachel",     // English (US)
+  es: "Isabella",   // Spanish
+  fr: "Charlotte",  // French  
+  de: "Klaus",      // German
+  it: "Giovanni",   // Italian
+  pt: "Rodrigo",    // Portuguese
+  ja: "Sakura",     // Japanese
+  zh: "Li Wei"      // Mandarin
+};
+
+// Google Cloud TTS also excellent for many languages:
+{
+  languageCode: "es-MX",  // Mexican Spanish
+  voiceName: "es-MX-Wavenet-A",
+  ssmlGender: "FEMALE"
+}
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>Translation for Staff</h3>
+                    <div class="code-block">
+// Non-English speaker calls → AI responds in their language
+// But staff might only speak English
+
+// Solution: Provide translation in notifications
+
+SMS to staff:
+"New appointment booked:
+Customer: Maria Garcia (Spanish speaker)
+Date: Feb 10 @ 2 PM
+Special request: Preferencia por patio
+(Translation: Preference for patio seating)"
+
+// Or use Google Translate API for real-time translation
+                    </div>
+                </div>
+            </div>
+
+            <!-- Industry JSON Workflows -->
+            <div class="section">
+                <h2><span class="icon">📦</span>Ready-to-Import Industry Workflows</h2>
+                <p>Copy these complete n8n workflow JSONs and import directly into your n8n instance:</p>
+
+                <div class="tool-card">
+                    <h3>🔧 Home Services Emergency Dispatch</h3>
+                    <div class="code-block" style="max-height: 300px; overflow-y: auto;">
+{
+  "name": "Home Services - Emergency Dispatch",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "emergency-call",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Webhook - Incoming Call",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.deepgram.com/v1/listen",
+        "authentication": "headerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Token {{ $credentials.deepgram.apiKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "audio",
+              "value": "={{ $json.RecordingUrl }}"
+            }
+          ]
+        }
+      },
+      "name": "Deepgram - Transcribe",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4-turbo",
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an emergency dispatcher for an HVAC company. Determine if this is an EMERGENCY (no heat in winter, no AC in extreme heat, gas leak) or STANDARD service request. Extract: customer address, issue description, urgency level. Respond in JSON format."
+            },
+            {
+              "role": "user",
+              "content": "={{ $json.transcript }}"
+            }
+          ]
+        }
+      },
+      "name": "OpenAI - Classify Emergency",
+      "type": "n8n-nodes-base.openAi",
+      "position": [650, 300],
+      "credentials": {
+        "openAiApi": "OpenAI"
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.urgency }}",
+              "value2": "emergency"
+            }
+          ]
+        }
+      },
+      "name": "IF Emergency",
+      "type": "n8n-nodes-base.if",
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.servicetitan.com/v1/dispatch/jobs",
+        "authentication": "headerAuth",
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "priority",
+              "value": "emergency"
+            },
+            {
+              "name": "address",
+              "value": "={{ $json.address }}"
+            }
+          ]
+        }
+      },
+      "name": "Create Emergency Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [1050, 200]
+    }
+  ],
+  "connections": {
+    "Webhook - Incoming Call": {
+      "main": [[{"node": "Deepgram - Transcribe"}]]
+    },
+    "Deepgram - Transcribe": {
+      "main": [[{"node": "OpenAI - Classify Emergency"}]]
+    },
+    "OpenAI - Classify Emergency": {
+      "main": [[{"node": "IF Emergency"}]]
+    },
+    "IF Emergency": {
+      "main": [
+        [{"node": "Create Emergency Job"}],
+        [{"node": "Create Standard Job"}]
+      ]
+    }
+  }
+}
+                    </div>
+                    <p><small>Import this in n8n: Settings → Import from File → Paste JSON</small></p>
+                </div>
+
+                <div class="pro-tip">
+                    <strong>💡 Pro Tip:</strong> After importing, replace credential placeholders with your actual API keys in the n8n credentials manager.
+                </div>
+            </div>
+
+            <!-- Cost Breakdown -->
+            <div class="section">
+                <h2><span class="icon">💰</span>Cost Breakdown (2026 Pricing)</h2>
+                
+                <h3>Typical Monthly Costs for 100 Calls:</h3>
+                <ul>
+                    <li><strong>Twilio Phone Number:</strong> $1.00/month</li>
+                    <li><strong>Twilio Call Minutes:</strong> ~$0.85/min = $42.50 (30 sec avg)</li>
+                    <li><strong>Deepgram Transcription:</strong> $0.0043/min = $2.15</li>
+                    <li><strong>OpenAI GPT-4:</strong> ~$0.03/request = $3.00</li>
+                    <li><strong>ElevenLabs TTS:</strong> 10k chars free, then $0.30/1k</li>
+                    <li><strong>n8n Cloud (optional):</strong> $20/month or free self-hosted</li>
+                </ul>
+                
+                <div class="highlight">
+                    <strong>Total:</strong> ~$49-69/month for 100 calls (depends on conversation length)
+                </div>
+
+                <div class="pro-tip">
+                    <strong>💡 Cost Optimization:</strong>
+                    <ul>
+                        <li>Use GPT-3.5 Turbo for simple queries ($0.001/request)</li>
+                        <li>Cache common responses</li>
+                        <li>Self-host n8n (saves $20/month)</li>
+                        <li>Use shorter AI responses</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Troubleshooting -->
+            <div class="section">
+                <h2><span class="icon">🔧</span>Common Issues & Solutions</h2>
+
+                <h3>❌ Webhook Not Receiving Calls</h3>
+                <ul>
+                    <li>✅ Check Twilio webhook URL configuration</li>
+                    <li>✅ Ensure n8n workflow is activated</li>
+                    <li>✅ Verify webhook is publicly accessible</li>
+                    <li>✅ Check firewall settings if self-hosted</li>
+                </ul>
+
+                <h3>❌ Poor Audio Quality</h3>
+                <ul>
+                    <li>✅ Increase Deepgram model quality to "nova-2"</li>
+                    <li>✅ Use ElevenLabs premium voices</li>
+                    <li>✅ Check Twilio audio codec settings</li>
+                    <li>✅ Enable noise cancellation in Deepgram</li>
+                </ul>
+
+                <h3>❌ Slow Response Times</h3>
+                <ul>
+                    <li>✅ Use GPT-3.5 instead of GPT-4 for faster responses</li>
+                    <li>✅ Reduce max_tokens in OpenAI settings</li>
+                    <li>✅ Enable streaming responses</li>
+                    <li>✅ Pre-generate common responses</li>
+                </ul>
+
+                <h3>❌ High Costs</h3>
+                <ul>
+                    <li>✅ Implement conversation timeouts</li>
+                    <li>✅ Cache frequent queries</li>
+                    <li>✅ Use cheaper models for simple tasks</li>
+                    <li>✅ Set response length limits</li>
+                </ul>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="section">
+                <h2><span class="icon">⭐</span>Best Practices</h2>
+
+                <h3>Conversation Design</h3>
+                <ul>
+                    <li>Keep responses under 30 seconds</li>
+                    <li>Use natural, conversational language</li>
+                    <li>Always offer to connect to human agent</li>
+                    <li>Confirm important information (dates, numbers)</li>
+                    <li>Handle "I don't understand" gracefully</li>
+                </ul>
+
+                <h3>Security</h3>
+                <div class="warning">
+                    <strong>⚠️ Important:</strong>
+                    <ul>
+                        <li>Never store API keys in workflow directly</li>
+                        <li>Use n8n credentials manager</li>
+                        <li>Enable webhook authentication</li>
+                        <li>Implement rate limiting</li>
+                        <li>Log all calls for compliance</li>
+                    </ul>
+                </div>
+
+                <h3>Testing</h3>
+                <ul>
+                    <li>Test with various accents and speech patterns</li>
+                    <li>Try background noise scenarios</li>
+                    <li>Test edge cases (long silences, interruptions)</li>
+                    <li>Monitor latency and response times</li>
+                    <li>A/B test different prompts and voices</li>
+                </ul>
+
+                <h3>Compliance</h3>
+                <ul>
+                    <li>Announce call recording (if applicable)</li>
+                    <li>Follow TCPA regulations for auto-dialers</li>
+                    <li>GDPR compliance for EU customers</li>
+                    <li>HIPAA compliance for healthcare</li>
+                    <li>Store data securely and encrypted</li>
+                </ul>
+            </div>
+
+            <!-- Resources -->
+            <div class="section">
+                <h2><span class="icon">📚</span>Learning Resources</h2>
+
+                <h3>Official Documentation</h3>
+                <ul>
+                    <li><strong>n8n:</strong> docs.n8n.io</li>
+                    <li><strong>Twilio:</strong> twilio.com/docs/voice</li>
+                    <li><strong>OpenAI:</strong> platform.openai.com/docs</li>
+                    <li><strong>Deepgram:</strong> developers.deepgram.com</li>
+                    <li><strong>ElevenLabs:</strong> elevenlabs.io/docs</li>
+                </ul>
+
+                <h3>Community & Support</h3>
+                <ul>
+                    <li>n8n Community Forum: community.n8n.io</li>
+                    <li>n8n Discord Server (10k+ members)</li>
+                    <li>YouTube: Search "n8n voice automation"</li>
+                    <li>Reddit: r/n8n</li>
+                </ul>
+
+                <h3>Video Tutorials</h3>
+                <ul>
+                    <li>"Building AI Voice Agents with n8n" (YouTube)</li>
+                    <li>n8n Official Channel tutorials</li>
+                    <li>"Twilio + OpenAI Integration" guides</li>
+                </ul>
+            </div>
+
+            <!-- Quick Start Checklist -->
+            <div class="section">
+                <h2><span class="icon">✅</span>Quick Start Checklist</h2>
+                
+                <div class="tool-card">
+                    <strong>Day 1: Setup (2 hours)</strong>
+                    <ul>
+                        <li>☐ Create n8n account</li>
+                        <li>☐ Get OpenAI API key</li>
+                        <li>☐ Sign up for Twilio</li>
+                        <li>☐ Purchase phone number</li>
+                        <li>☐ Create Deepgram account</li>
+                        <li>☐ Create ElevenLabs account</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <strong>Day 2: Build (3 hours)</strong>
+                    <ul>
+                        <li>☐ Create basic workflow in n8n</li>
+                        <li>☐ Configure webhook trigger</li>
+                        <li>☐ Add Twilio nodes</li>
+                        <li>☐ Set up OpenAI integration</li>
+                        <li>☐ Configure speech services</li>
+                        <li>☐ Test with sample call</li>
+                    </ul>
+                </div>
+
+                <div class="tool-card">
+                    <strong>Day 3: Optimize (2 hours)</strong>
+                    <ul>
+                        <li>☐ Refine AI prompts</li>
+                        <li>☐ Test different scenarios</li>
+                        <li>☐ Adjust voice settings</li>
+                        <li>☐ Add error handling</li>
+                        <li>☐ Create fallback options</li>
+                        <li>☐ Go live!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Example Workflow JSON -->
+            <div class="section">
+                <h2><span class="icon">📝</span>Sample Workflow Template</h2>
+                <p>Copy this JSON template and import it into n8n to get started:</p>
+                <div class="code-block">
+{
+  "name": "AI Voice Agent - Basic",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [250, 300],
+      "webhookId": "YOUR_WEBHOOK_ID"
+    },
+    {
+      "name": "Deepgram STT",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [450, 300],
+      "parameters": {
+        "url": "https://api.deepgram.com/v1/listen",
+        "authentication": "headerAuth"
+      }
+    },
+    {
+      "name": "OpenAI",
+      "type": "n8n-nodes-base.openAi",
+      "position": [650, 300],
+      "parameters": {
+        "model": "gpt-4-turbo",
+        "prompt": "{{ $json.transcript }}"
+      }
+    },
+    {
+      "name": "ElevenLabs TTS",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [850, 300]
+    },
+    {
+      "name": "Twilio Response",
+      "type": "n8n-nodes-base.twilioApi",
+      "position": [1050, 300]
+    }
+  ]
+}
+                </div>
+                <p><small>Note: Replace placeholders with your actual credentials</small></p>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="section">
+                <h2><span class="icon">🎯</span>Next Steps</h2>
+                
+                <h3>After Your First Agent Works:</h3>
+                <ol>
+                    <li><strong>Add Integrations:</strong> Connect to your CRM, calendar, or database</li>
+                    <li><strong>Improve Prompts:</strong> Refine AI responses for your specific business</li>
+                    <li><strong>Add Analytics:</strong> Track call metrics and customer satisfaction</li>
+                    <li><strong>Scale Up:</strong> Handle multiple simultaneous calls</li>
+                    <li><strong>Train Staff:</strong> Ensure team knows how to monitor and improve</li>
+                </ol>
+
+                <h3>Advanced Projects:</h3>
+                <ul>
+                    <li>Multi-agent handoff systems</li>
+                    <li>Voice-activated CRM updates</li>
+                    <li>Automated follow-up sequences</li>
+                    <li>Integration with smart home devices</li>
+                    <li>Custom voice cloning for brand consistency</li>
+                </ul>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="section" style="text-align: center; background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);">
+                <h2>🚀 Ready to Get Started?</h2>
+                <p style="font-size: 0.9rem; margin-bottom: 2%;">Build your first AI voice agent today and transform your business communications!</p>
+                <a href="https://n8n.io" class="button" target="_blank">Start with n8n →</a>
+                <a href="https://www.twilio.com" class="button" target="_blank">Get Twilio →</a>
+                <a href="https://platform.openai.com" class="button" target="_blank">OpenAI API →</a>
+            </div>
+
+        </div>
+
+        <footer>
+            <p><strong>n8n AI Voice Agents Guide 2026</strong></p>
+            <p>Last Updated: February 2026 | For Small Business Owners</p>
+            <p style="margin-top: 1%; font-size: 0.7rem; opacity: 0.8;">
+                This guide is for educational purposes. Always test thoroughly before deployment.<br>
+                Pricing and features subject 
